@@ -1,64 +1,30 @@
-# tamdrinhq.github.io
+<p align="center">
+  <a href="https://tamdrinhq.github.io/"><img src="assets/og.jpg" alt="tamdrin. Open work: public projects by Tamdrin, over a field of code characters." width="720"></a>
+</p>
 
-The front door for Tamdrin's public projects on GitHub Pages. The logo and footer link to [tamdrin.com.au](https://tamdrin.com.au).
+<p align="center">
+  <b>Open work.</b> Public projects by Tamdrin.<br>
+  <sub>Simplicity. Attention to detail. Focus.</sub>
+</p>
 
-Plain HTML, CSS and JavaScript. No framework, no build step. The only packages are for the tests.
-
-## The page
-
-- **The code field.** A calm grid of code characters drifts like weather. Near the pointer the characters wake up, light in Canberra time-of-day colours and rewrite themselves, with the mint cursor riding along. Our three principles hide in the grid (simplicity, attention to detail, focus) and appear when the pointer finds them. A click or tap sends a pulse. It runs at about 30 frames a second, pauses when the tab is hidden, and draws one still frame for visitors who ask for reduced motion.
-- **The index.** Each project is a large name on a hairline, with a label, a year and one line. With a mouse, hovering a name floats its screenshot beside the list. On touch screens and narrower windows, the screenshot sits under each name instead. Screenshots are dimmed to the page's tones and come into full colour when you look at them, so every project's own colours sit calmly on the page.
-
-## Adding a project
-
-1. Take a 1200 × 750 screenshot of the site (the top of the page at 1440 × 900 works well) and save it as `assets/<project>.jpg`.
-2. In `index.html`, copy the `<li class="entry">` block and change the link, `data-preview`, the name, the label and year (for example `Civic, 2026`), the line, and the `src` of the image. Newest first.
-3. Run the tests.
-
-## Files
-
-```text
-index.html            The page
-404.html              "Nothing here." GitHub Pages serves it for unknown addresses
-styles.css            Every style, in numbered sections
-script.js             The index preview, and the code field
-assets/               Icons, screenshots and the link preview (og.jpg)
-tests/site.spec.js    The layout tests
-tests/serve.js        A small server that behaves like GitHub Pages, for the tests
-playwright.config.js  The screen sizes the tests run at
-.github/workflows/    Runs the tests on every push and pull request
-```
-
-## Tests
-
-The tests open the page in Chrome at seven sizes (1440, 1280 and 1000 pixel desktops, an iPad, a Pixel 7, an iPhone 13 and a small iPhone SE) and check that:
-
-- it loads with no errors or missing files, and never scrolls sideways
-- the title, index and footer sit in order without overlapping, and names stay inside the list
-- every project has a name, label, line, link and a screenshot that exists
-- with a mouse, the preview floats beside the list (never over it) and stays on screen; on touch screens each screenshot sits in the list and lights up in view
-- the code field fills the screen, shows all three principles at every size and after a resize, and stays still with reduced motion
-- links are big enough to tap, the keyboard order makes sense, and axe finds no serious accessibility problems
-- the 404 page works from any address
-- both pages keep a strict content security policy with no inline code, every local file they mention exists, and no custom domain is set
-
-Run them:
-
-```powershell
-npm install
-npx playwright install chromium
-npm test
-```
-
-GitHub runs them on every push and pull request (see the Actions tab). If a test fails there, the report is attached to the run.
-
-## Publishing
-
-This repository must be **public** and named exactly `tamdrinhq.github.io`.
-In **Settings → Pages**, set **Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-
-Don't add a custom domain here. It would move every project site (such as `/back-our-schools-cbr/`) to that domain too.
+<p align="center">
+  <a href="https://tamdrinhq.github.io/">Visit</a> &nbsp;&nbsp;
+  <a href="https://tamdrin.com.au">tamdrin.com.au</a> &nbsp;&nbsp;
+  <a href="docs/DEVELOPMENT.md">How it's made</a>
+</p>
 
 ---
 
-© Tamdrin · [tamdrin.com.au](https://tamdrin.com.au)
+<table>
+  <tr>
+    <td width="34%"><a href="https://tamdrinhq.github.io/back-our-schools-cbr/"><strong>Back Our Schools CBR</strong></a><br><sub>Civic, 2026</sub></td>
+    <td>What the 2027 ACT public school budgets mean for each of Canberra's inner north schools, in plain English.</td>
+  </tr>
+</table>
+
+---
+
+<p align="center">
+  <sub>Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.<br>
+  © Tamdrin</sub>
+</p>
