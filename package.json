@@ -1,0 +1,14 @@
+{
+  "name": "tamdrinhq.github.io",
+  "private": true,
+  "description": "Tamdrin's public projects page. The site itself needs no build; these packages only run the tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report",
+    "serve": "node tests/serve.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1"
+  }
+}
