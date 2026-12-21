@@ -29,6 +29,6 @@
 ---
 
 <p align="center">
-  <sub>Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.<br>
+  <sub>Plain HTML, CSS and JavaScript. No framework, no build step.<br>
   © Tamdrin</sub>
 </p>

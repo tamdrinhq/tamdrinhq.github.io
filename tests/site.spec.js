@@ -15,6 +15,9 @@ const hasFloatingPreview = (page, testInfo) =>
 // Collect anything that goes wrong while the page loads
 async function open(page, url = '/') {
   const problems = [];
+  // Cloudflare Web Analytics: answer its beacon locally, so tests never touch the real one
+  await page.route('https://static.cloudflareinsights.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
+  await page.route('https://cloudflareinsights.com/**', (r) => r.fulfill({ status: 204 }));
   page.on('pageerror', (e) => problems.push(`script error: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
   page.on('requestfailed', (r) => problems.push(`failed: ${r.url()}`));
@@ -273,6 +276,16 @@ test.describe('files and security (checked once)', () => {
       for (const r of refs) expect(fs.existsSync(path.join(ROOT, r.replace(/^\//, ''))), r).toBe(true);
     });
   }
+
+  test('Cloudflare Web Analytics is on both pages, and the security policy allows it', () => {
+    for (const file of ['index.html', '404.html']) {
+      const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      expect(html, file).toContain("src='https://static.cloudflareinsights.com/beacon.min.js'");
+      expect(html, file).toContain('"token": "2aa5c3ee9d55433caf493deb6d70a606"');
+      expect(html, file).toMatch(/script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
+      expect(html, file).toMatch(/connect-src 'self' https:\/\/cloudflareinsights\.com;/);
+    }
+  });
 
   test('link previews: title, description, canonical and an image that exists', () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
