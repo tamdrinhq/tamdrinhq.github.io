@@ -8,10 +8,6 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const PRINCIPLES = 3; // simplicity, attention to detail, focus
 
-// Screens with a mouse and room beside the list get the floating preview
-const hasFloatingPreview = (page, testInfo) =>
-  !testInfo.project.use.hasTouch && page.viewportSize().width > 1080;
-
 // Collect anything that goes wrong while the page loads
 async function open(page, url = '/') {
   const problems = [];
@@ -75,7 +71,7 @@ test.describe('home page', () => {
 });
 
 test.describe('the index', () => {
-  test('every project has a name, a label, a line, a link and a screenshot that exists', async ({ page }) => {
+  test('every project has a name, a label, a line and a link, and nothing else to keep up to date', async ({ page }) => {
     await open(page);
     const entries = page.locator('.entry');
     const count = await entries.count();
@@ -85,12 +81,10 @@ test.describe('the index', () => {
       await expect(e.locator('.entry__name')).not.toBeEmpty();
       await expect(e.locator('.entry__meta')).toHaveText(/^[A-Z][\w ]+, \d{4}$/);
       await expect(e.locator('.entry__text')).not.toBeEmpty();
-      const link = e.locator('.entry__link');
-      await expect(link).toHaveAttribute('href', /^https:\/\//);
-      const preview = await link.getAttribute('data-preview');
-      expect(fs.existsSync(path.join(ROOT, preview)), `${preview} exists`).toBe(true);
-      expect(await e.locator('.entry__thumb img').getAttribute('src')).toBe(preview);
+      await expect(e.locator('.entry__link')).toHaveAttribute('href', /^https:\/\//);
     }
+    // No screenshots: the page should never need refreshing when a project changes
+    await expect(page.locator('main img')).toHaveCount(0);
   });
 
   test('the title, the index and the footer sit in order without overlapping', async ({ page }) => {
@@ -126,49 +120,13 @@ test.describe('the index', () => {
     }
   });
 
-  test('with a mouse: hovering a project floats its screenshot beside the list, in colour', async ({ page }, testInfo) => {
-    test.skip(!hasFloatingPreview(page, testInfo), 'touch screens and narrow windows show screenshots in the list instead');
+  test('hovering or focusing a project lights its name', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.use.hasTouch, 'touch screens have no hover');
     await open(page);
-    await expect(page.locator('.entry__thumb').first()).toBeHidden();
-    const preview = page.locator('#preview');
-    await expect(preview).not.toBeVisible();
-
     const link = page.locator('.entry__link').first();
+    const before = await link.evaluate((el) => getComputedStyle(el).color);
     await link.hover();
-    await expect(preview).toBeVisible();
-    await expect(preview).toHaveClass(/is-lit/);
-    await expect(page.locator('#previewImg')).toHaveAttribute('src', await link.getAttribute('data-preview'));
-    await expect.poll(() => page.locator('#previewImg').evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-    await page.waitForTimeout(600); // let it glide into place
-
-    const list = await box(page.locator('.index'));
-    const p = await box(preview);
-    const vp = page.viewportSize();
-    expect(p.x).toBeGreaterThanOrEqual(list.x + list.width); // beside the list, never over it
-    expect(p.x + p.width).toBeLessThanOrEqual(vp.width);
-    expect(p.y).toBeGreaterThanOrEqual(0);
-    expect(p.y + p.height).toBeLessThanOrEqual(vp.height);
-
-    await page.mouse.move(5, 5);
-    await expect(preview).not.toBeVisible();
-  });
-
-  test('on touch screens and narrow windows: each screenshot sits under its project and lights up in view', async ({ page }, testInfo) => {
-    test.skip(hasFloatingPreview(page, testInfo), 'desktop shows a floating preview instead');
-    await open(page);
-    await expect(page.locator('#preview')).toBeHidden();
-    const list = await box(page.locator('.index'));
-    for (const thumb of await page.locator('.entry__thumb').all()) {
-      await thumb.scrollIntoViewIfNeeded();
-      await expect(thumb).toBeVisible();
-      await expect.poll(() => thumb.locator('img').evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-      // Scroll it to the middle of the screen: it comes into colour
-      await thumb.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-      await expect(thumb).toHaveClass(/is-lit/);
-      const b = await box(thumb);
-      expect(b.x).toBeGreaterThanOrEqual(list.x - 0.5);
-      expect(b.x + b.width).toBeLessThanOrEqual(list.x + list.width + 0.5);
-    }
+    await expect.poll(() => link.evaluate((el) => getComputedStyle(el).color)).not.toBe(before);
   });
 });
 
@@ -270,7 +228,7 @@ test.describe('files and security (checked once)', () => {
 
     test(`${file}: every local file it refers to exists`, () => {
       const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
-      const refs = [...html.matchAll(/(?:src|href|data-preview)="([^"#]+)"/g)].map((m) => m[1])
+      const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1])
         .filter((r) => !/^(https?:|mailto:)/.test(r) && r !== '/');
       expect(refs.length).toBeGreaterThan(0);
       for (const r of refs) expect(fs.existsSync(path.join(ROOT, r.replace(/^\//, ''))), r).toBe(true);

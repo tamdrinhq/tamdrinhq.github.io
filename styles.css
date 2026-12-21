@@ -78,9 +78,7 @@ h1 {
 .lead { margin: 0 0 clamp(2.5rem, 7vh, 4rem); color: var(--muted); font-size: 1.06rem; max-width: 44ch; }
 
 /* 6. The index ----------------------------------------------------------
-   Large names on hairlines. On screens with a mouse, hovering a name floats
-   its screenshot beside the list (script.js). On touch screens the
-   screenshot sits under each name and comes into colour as it scrolls by. */
+   Large names on hairlines. A name lights mint and steps in on hover. */
 .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .entry { border-bottom: 1px solid var(--line); }
 .entry__link {
@@ -93,40 +91,6 @@ h1 {
 .entry__text { grid-column: 1 / -1; color: var(--muted); font-size: .92rem; max-width: 52ch; }
 .entry__link:hover, .entry__link:focus-visible { color: var(--mint); padding-left: .75rem; }
 .entry__link:focus-visible { outline-offset: -2px; }
-.entry .entry__thumb { display: none; } /* (.entry raises it above .shot) */
-
-/* The framed screenshot: dimmed to the page's tones until it is looked at */
-.shot {
-  display: block; position: relative; overflow: hidden;
-  border: 1px solid var(--line); border-radius: var(--radius);
-  background: #11161D; box-shadow: 0 30px 80px -30px rgb(0 0 0 / .7);
-}
-.shot__bar { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 11px; border-bottom: 1px solid var(--line); }
-.shot__bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(230 237 243 / .18); }
-.shot__img { position: relative; display: block; aspect-ratio: 16 / 10; }
-.shot__img img {
-  width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
-  filter: grayscale(1) contrast(.9) brightness(.3); transition: filter .8s ease;
-}
-.shot__img::after {
-  content: ""; position: absolute; inset: 0; background: var(--mint);
-  mix-blend-mode: color; opacity: .25; transition: opacity .8s ease;
-}
-.shot.is-lit .shot__img img { filter: none; }
-.shot.is-lit .shot__img::after { opacity: 0; }
-
-.preview {
-  position: fixed; left: 0; top: 0; z-index: 5; width: 440px;
-  pointer-events: none; opacity: 0; visibility: hidden;
-  transition: opacity .35s, visibility 0s .35s;
-}
-.preview.is-on { opacity: 1; visibility: visible; transition: opacity .35s; }
-
-/* No mouse, or no room beside the list: screenshots go in the list instead */
-@media (hover: none), (max-width: 1080px) {
-  .preview { display: none; }
-  .entry .entry__thumb { display: block; grid-column: 1 / -1; margin-top: .9rem; }
-}
 
 /* 8. Footer -------------------------------------------------------------- */
 .footer {

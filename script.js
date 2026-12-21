@@ -11,48 +11,6 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- The index: floating preview and lighting ---------- */
-  var preview = document.getElementById('preview');
-  var previewImg = document.getElementById('previewImg');
-  var list = document.querySelector('.index');
-  var hoverable = matchMedia('(hover: hover) and (min-width: 1081px)'); // matches styles.css
-  if (preview && previewImg && list) {
-    var px = 0, py = 0, tx = 0, ty = 0, following = false;
-    // The preview sits beside the list, following the pointer up and down
-    var aim = function (e) {
-      var right = list.getBoundingClientRect().right;
-      // As wide as the room beside the list allows, from 280 to 440 pixels
-      preview.style.width = Math.max(280, Math.min(440, window.innerWidth - right - 48 - 32)) + 'px';
-      tx = right + 48;
-      ty = Math.min(window.innerHeight - preview.offsetHeight - 16, Math.max(16, e.clientY - preview.offsetHeight / 2));
-    };
-    var follow = function () {
-      px += (tx - px) * .16; py += (ty - py) * .16;
-      preview.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
-      if (following) requestAnimationFrame(follow);
-    };
-    list.querySelectorAll('.entry__link').forEach(function (link) {
-      link.addEventListener('pointerenter', function (e) {
-        if (!hoverable.matches) return;
-        previewImg.src = link.getAttribute('data-preview');
-        aim(e);
-        if (!preview.classList.contains('is-on')) { px = tx; py = ty; }
-        preview.classList.add('is-on', 'is-lit');
-        if (!following) { following = true; requestAnimationFrame(follow); }
-      });
-      link.addEventListener('pointermove', aim);
-      link.addEventListener('pointerleave', function () { preview.classList.remove('is-on'); following = false; });
-    });
-  }
-  // Touch screens: a screenshot comes into colour as it passes the middle of the screen
-  var thumbs = document.querySelectorAll('.entry__thumb');
-  if (thumbs.length && 'IntersectionObserver' in window) {
-    var lighter = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { en.target.classList.toggle('is-lit', en.isIntersecting); });
-    }, { rootMargin: '-30% 0px -30% 0px' });
-    thumbs.forEach(function (t) { lighter.observe(t); });
-  }
-
   var canvas = document.getElementById('field');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d', { alpha: false });

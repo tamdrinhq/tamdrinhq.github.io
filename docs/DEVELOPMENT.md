@@ -9,16 +9,14 @@
 |  |  |
 | :-- | :-- |
 | **Code field** | Code characters drift like weather and wake near the pointer, lit in Canberra time-of-day colours. Our three principles hide in the grid. A click sends a pulse. |
-| **Index** | Each project is a large name on a hairline. Hover to float its screenshot beside the list. Touch screens and narrow windows show it under the name. |
-| **Screenshots** | Dimmed to the page's tones, in full colour when you look. |
+| **Index** | Each project is a large name on a hairline, with a label and one line. No screenshots, so nothing goes stale when a project changes. |
 | **Calm** | About 30 fps, paused when hidden, one still frame for reduced motion. |
 
 ## Add a project
 
-1. Save a 1200 × 750 screenshot as `assets/<project>.jpg`.
-2. Copy an `<li class="entry">` in `index.html` and update it. Newest first.
-3. Add a row to the table in `README.md`.
-4. Run the tests.
+1. Copy an `<li class="entry">` in `index.html` and update it. Newest first.
+2. Add a row to the table in `README.md`.
+3. Run the tests.
 
 ## Test
 
@@ -36,8 +34,7 @@ Seven screen sizes, from a 1440 px desktop to an iPhone SE. GitHub runs them on 
 
 - No errors, missing files or sideways scrolling
 - Title, index and footer in order, never overlapping
-- Every project complete, with a screenshot that exists
-- Preview beside the list on desktop, in the list on touch
+- Every project complete, with no images to keep up to date
 - All three principles at every size; still under reduced motion
 - Tap sizes, keyboard order and accessibility (axe)
 - The 404 page, a strict security policy, no custom domain
@@ -58,7 +55,7 @@ Seven screen sizes, from a 1440 px desktop to an iPhone SE. GitHub runs them on 
 
 ```text
 index.html  404.html  styles.css  script.js
-assets/     icons, screenshots, og.jpg
+assets/     icons and og.jpg
 tests/      layout tests and a GitHub Pages–style server
 docs/       this guide
 ```
