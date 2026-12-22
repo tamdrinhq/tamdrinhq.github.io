@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tamdrinhq.github.io/sitemap.xml
+Sitemap: https://tamdrinhq.github.io/back-our-schools-cbr/sitemap.xml
