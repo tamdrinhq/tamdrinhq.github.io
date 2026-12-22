@@ -30,5 +30,5 @@
 
 <p align="center">
   <sub>Plain HTML, CSS and JavaScript. No framework, no build step.<br>
-  © Tamdrin</sub>
+  © 2026 Tamdrin. All rights reserved.</sub>
 </p>
